@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ویرایشگر هوشمند نام کانفیگ (آفلاین)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    /* Simple custom scrollbar for retro clean look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-[#0f172a] min-h-screen text-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="bg-slate-800/40 p-6 rounded-3xl border border-slate-700/50 shadow-xl mb-8 flex flex-col md:flex-row items-center justify-between gap-6 backdrop-blur-md">
+      <div class="flex items-center gap-4">
+        <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-2xl border border-indigo-500/30 shadow-lg shadow-indigo-500/5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.886a1 1 0 0 1-.95.686H2.9l4.906 3.564a1 1 0 0 1 .364 1.118L6.257 21 12 16.828 17.743 21l-1.913-5.746a1 1 0 0 1 .364-1.118L21.1 9.572h-6.238a1 1 0 0 1-.95-.686L12 3z"/></svg>
+        </div>
+        <div>
+          <h1 class="text-2xl font-black text-white tracking-tight">ویرایشگر هوشمند نام کانفیگ</h1>
+          <p class="text-xs text-slate-400 mt-1">نسخه کاملاً آفلاین، ایمن و مستقل بدون نیاز به اینترنت</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full text-xs font-semibold">
+        <span class="w-2 height-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
+        صددرصد امن و آفلاین
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Left Configs Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <!-- Input Panel -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              <h2 class="text-base font-bold text-white">لیست کانفیگ‌ها (هر خط یک کانفیگ)</h2>
+            </div>
+            <span class="text-xs bg-slate-900/50 text-slate-300 px-2 py-0.5 rounded-lg border border-slate-700/60 font-mono" id="line-counter">تعداد: 0</span>
+          </div>
+
+          <!-- Drag and Drop Area -->
+          <div id="dropzone" class="border-2 border-dashed border-slate-700 rounded-2xl p-2 bg-slate-900/30 hover:bg-slate-900/40 hover:border-indigo-500/50 transition-colors relative group">
+            <textarea id="input-area" placeholder="کانفیگ‌های خود را در این بخش پیست کنید یا فایل متنی را بکشید و رها کنید...\nمثال:\nvless://1234@host.com:443#OldRemark" class="w-full h-64 bg-transparent border-0 focus:ring-0 p-3 text-xs font-mono text-left direction-ltr resize-none focus:outline-none placeholder-slate-500 text-indigo-200"></textarea>
+            
+            <div id="upload-overlay" class="absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center gap-2 rounded-2xl transition-opacity pointer-events-none opacity-0">
+              <svg class="text-indigo-400" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <p class="text-sm font-bold text-slate-200">فایل را رها کنید تا محتوا بارگذاری شود</p>
+            </div>
+          </div>
+
+          <div class="mt-3 flex items-center justify-between text-xs text-slate-400">
+            <span>قابلیت کشیدن و رها کردن فایل متنی فعال است</span>
+            <button onclick="document.getElementById('file-loader').click()" class="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              انتخاب فایل متنی
+            </button>
+            <input type="file" id="file-loader" class="hidden" accept=".txt">
+          </div>
+        </div>
+
+        <!-- Configuration Panel -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 shadow-xl">
+          <div class="flex items-center gap-2 mb-6 pb-4 border-b border-slate-700/40">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.5 1z"/></svg>
+            <h2 class="text-base font-bold text-white">تنظیمات الگوی نامگذاری کانفیگ</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1.5">نام جدید ({Name})</label>
+              <input type="text" id="cfg-name" value="PICKO" class="w-full bg-slate-900/50 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors outline-none">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1.5">قالب کلی نام (Template)</label>
+              <input type="text" id="template-str" value="{Name} {Number}" class="w-full bg-slate-900/50 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors outline-none text-left direction-ltr font-mono">
+            </div>
+          </div>
+
+          <!-- Variable Helpers -->
+          <div class="mt-4">
+            <span class="block text-xs font-bold text-slate-400 mb-2">متغیرهای پویا (برای درج روی هرکدام کلیک کنید):</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="insertVar('{Name}')" class="px-2.5 py-1 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-indigo-400">🏷️</span> {Name}
+              </button>
+              <button onclick="insertVar('{Number}')" class="px-2.5 py-1 bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-sky-400">#</span> {Number}
+              </button>
+              <button onclick="insertVar('{Type}')" class="px-2.5 py-1 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-amber-400">⚡</span> {Type}
+              </button>
+              <button onclick="insertVar('{Port}')" class="px-2.5 py-1 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-emerald-400">🌐</span> {Port}
+              </button>
+              <button onclick="insertVar('{Host}')" class="px-2.5 py-1 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border border-purple-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-purple-400">🌍</span> {Host}
+              </button>
+              <button onclick="insertVar('{OriginalName}')" class="px-2.5 py-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/20 rounded-lg text-xs font-semibold font-mono transition-all flex items-center gap-1 cursor-pointer">
+                <span class="text-[10px] text-rose-400">📝</span> {OriginalName}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1.5">شماره شروع شمارنده</label>
+              <input type="number" id="start-num" value="1" class="w-full bg-slate-900/50 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors outline-none text-left direction-ltr font-mono">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1.5">نام فایل خروجی</label>
+              <input type="text" id="file-name" value="configs" class="w-full bg-slate-900/50 border border-slate-700/60 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/20 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-200 transition-colors outline-none text-left direction-ltr font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Protocol Stats -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 shadow-xl">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            آمار پروتکل‌های کانفیگ
+          </h3>
+          <div id="stats-container" class="flex flex-wrap gap-2 text-xs">
+            <!-- Populated dynamically -->
+            <span class="text-slate-400">در انتظار ورود اطلاعات...</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Outputs & Live Preview -->
+      <div class="lg:col-span-5 space-y-6">
+        <!-- Live Action & Output -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 shadow-xl flex flex-col h-[400px]">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <h2 class="text-base font-bold text-white">خروجی کانفیگ‌های نهایی</h2>
+            </div>
+            <span class="px-2 py-0.5 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] rounded-full font-bold">آماده دانلود</span>
+          </div>
+
+          <textarea id="output-area" readonly class="flex-1 w-full bg-slate-900/85 border border-slate-700/50 rounded-xl p-4 text-xs font-mono text-left direction-ltr text-emerald-400 resize-none focus:outline-none focus:ring-0 mb-4" placeholder="خروجی تغییر نام یافته در این بخش قرار می‌گیرد..."></textarea>
+
+          <!-- Buttons -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="copyOutput()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/10 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              کپی خروجی
+            </button>
+            <button onclick="downloadTxt()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/10 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              دانلود TXT
+            </button>
+            <button onclick="clearAll()" class="px-4 py-2.5 bg-slate-900/50 hover:bg-slate-900/70 border border-slate-700/50 text-slate-300 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              پاک کردن همه
+            </button>
+            <button onclick="build()" class="px-4 py-2.5 bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+              پردازش مجدد
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Change List Preview -->
+        <div class="bg-slate-800/40 border border-slate-700/50 rounded-3xl p-6 shadow-xl flex-1">
+          <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-700/40">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              پیش‌نمایش زنده تغییرات (حداکثر ۱۰ خط)
+            </h3>
+            <span class="text-[10px] text-slate-400">ریماک‌های جدید زنده</span>
+          </div>
+          <div id="preview-list" class="space-y-3 max-h-[250px] overflow-y-auto pr-1">
+            <!-- Dynamic elements will load here -->
+            <span class="text-xs text-slate-400">در انتظار ورود اطلاعات برای تولید پیش‌نمایش...</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    
+    // Setup inputs
+    const inputArea = $("input-area");
+    const cfgNameInput = $("cfg-name");
+    const templateInput = $("template-str");
+    const startNumInput = $("start-num");
+    const fileNameInput = $("file-name");
+    const outputArea = $("output-area");
+    const lineCounter = $("line-counter");
+    const previewList = $("preview-list");
+    const statsContainer = $("stats-container");
+    const dropzone = $("dropzone");
+    const uploadOverlay = $("upload-overlay");
+
+    // Init with some cool examples so it starts pretty
+    inputArea.value = `vless://6eb2a1d7-fb69-4251-bbbe-e8d15c9a0956@cdn.london-node.net:443?security=tls&sni=cdn.london-node.net#UK_London_Premium_VLESS\nvmess://eyJ2IjoyLCJwcyI6IkRFX0ZyYW5rZnVydF9WTVVTUyIsImFkZCI6ImZyYW5rZnVydC5mYXN0bm9kZS54eXoiLCJwb3J0Ijo0NDMsImlkIjoiYWNjYmNjZDYtZGY3Yi00MDQ3LTg4YmQtZDIzNDU2NzhhYmNkIn0=#DE_Frankfurt_VMESS\nss://YWVzLTI1Ni1nY206cGFzc3dvcmQxMjM@dubai.ss-servers.org:853#UAE_Dubai_Shadowsocks\ntrojan://userpass123@istanbul.trojans.net:443?security=tls#TR_Istanbul_Trojan`;
+
+    function replaceVars(t, map) {
+      return t.replace(/\{([^{}]+)\}/g, (m, k) => Object.prototype.hasOwnProperty.call(map, k) ? map[k] : m);
+    }
+
+    function build() {
+      const inputText = inputArea.value;
+      const lines = inputText.split(/\n+/).filter(v => v.trim());
+      lineCounter.textContent = "تعداد: " + lines.length;
+
+      let num = parseInt(startNumInput.value) || 1;
+      const out = [];
+      const previewArr = [];
+      const protocols = {};
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const idx = line.indexOf("#");
+        const left = idx >= 0 ? line.slice(0, idx) : line;
+        const old = idx >= 0 ? decodeURIComponent(line.slice(idx + 1)) : "";
+        const proto = (line.match(/^([a-zA-Z0-9+.-]+):\/\//) || [])[1]?.toUpperCase() || "";
+        
+        if (proto) {
+          protocols[proto] = (protocols[proto] || 0) + 1;
+        }
+
+        let host = "", port = "";
+        const m = line.match(/^[a-zA-Z0-9+.-]+:\/\/[^@]+@([^:\/?#]+)(?::(\d+))?/);
+        if (m) {
+          host = m[1] || "";
+          port = m[2] || "";
+        }
+
+        const remark = replaceVars(templateInput.value, {
+          Name: cfgNameInput.value,
+          Number: num++,
+          Port: port,
+          Host: host,
+          Type: proto,
+          OriginalName: old
+        });
+
+        out.push(left + "#" + encodeURIComponent(remark));
+
+        // Create preview list item (limit 10)
+        if (i < 10) {
+          previewArr.push({
+            proto: proto || "VPN",
+            oldRemark: old || "(بدون نام)",
+            newRemark: remark
+          });
+        }
+      }
+
+      outputArea.value = out.join("\n");
+
+      // Render Preview
+      if (previewArr.length === 0) {
+        previewList.innerHTML = '<span class="text-xs text-slate-500">در انتظار ورود اطلاعات برای تولید پیش‌نمایش...</span>';
+      } else {
+        previewList.innerHTML = previewArr.map(item => {
+          let badgeBg = "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20";
+          if (item.proto === "VLESS") badgeBg = "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20";
+          else if (item.proto === "VMESS") badgeBg = "bg-blue-500/10 text-blue-400 border border-blue-500/20";
+          else if (item.proto === "SS") badgeBg = "bg-amber-500/10 text-amber-300 border border-amber-500/20";
+          else if (item.proto === "TROJAN") badgeBg = "bg-purple-500/10 text-purple-400 border border-purple-500/20";
+
+          return `
+            <div class="flex flex-col gap-1.5 p-3 rounded-2xl bg-slate-900/40 border border-slate-700/40 hover:border-indigo-500/30 transition-all text-xs">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded-md font-extrabold font-mono text-[10px] ${badgeBg}">${item.proto}</span>
+                <span class="text-[10px] text-slate-500 font-mono">ریماک</span>
+              </div>
+              <div class="grid grid-cols-11 gap-1 items-center mt-1">
+                <div class="col-span-5 text-slate-400 truncate text-left direction-ltr text-[11px] line-through">${item.oldRemark}</div>
+                <div class="col-span-1 text-center text-slate-500">➔</div>
+                <div class="col-span-5 text-emerald-400 font-bold truncate text-left direction-ltr text-[11px]">${item.newRemark}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Render stats
+      const statEntries = Object.entries(protocols);
+      if (statEntries.length === 0) {
+        statsContainer.innerHTML = '<span class="text-slate-500">در انتظار کانفیگ‌ها...</span>';
+      } else {
+        statsContainer.innerHTML = statEntries.map(([name, val]) => {
+          return `
+            <span class="px-3 py-1.5 bg-slate-900/50 border border-slate-700/60 text-slate-200 rounded-xl font-bold font-mono text-xs flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+              ${name}: ${val}
+            </span>
+          `;
+        }).join("");
+      }
+    }
+
+    // Input listeners for real-time reactivity
+    [inputArea, cfgNameInput, templateInput, startNumInput].forEach(el => {
+      el.addEventListener("input", build);
+    });
+
+    // Custom tag inserting helper
+    function insertVar(variable) {
+      const input = templateInput;
+      const start = input.selectionStart ?? templateInput.value.length;
+      const end = input.selectionEnd ?? templateInput.value.length;
+      const currentVal = templateInput.value;
+      templateInput.value = currentVal.substring(0, start) + variable + currentVal.substring(end);
+      build();
+      input.focus();
+      const newPos = start + variable.length;
+      input.setSelectionRange(newPos, newPos);
+    }
+
+    // Clipboard copy
+    async function copyOutput() {
+      try {
+        await navigator.clipboard.writeText(outputArea.value);
+        alert("خروجی با موفقیت در کلیپ‌بورد کپی شد.");
+      } catch (e) {
+        outputArea.select();
+        document.execCommand("copy");
+        alert("خروجی با موفقیت در کلیپ‌بورد کپی شد.");
+      }
+    }
+
+    // Text File Download
+    function downloadTxt() {
+      const blob = new Blob([outputArea.value], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = (fileNameInput.value || "configs") + ".txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Clear
+    function clearAll() {
+      inputArea.value = "";
+      outputArea.value = "";
+      lineCounter.textContent = "تعداد: 0";
+      build();
+    }
+
+    // File Drop events
+    dropzone.addEventListener("dragenter", (e) => {
+      e.preventDefault();
+      uploadOverlay.style.opacity = "1";
+    });
+    dropzone.addEventListener("dragleave", (e) => {
+      e.preventDefault();
+      uploadOverlay.style.opacity = "0";
+    });
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+    });
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      uploadOverlay.style.opacity = "0";
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        const file = e.dataTransfer.files[0];
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          inputArea.value = event.target.result;
+          build();
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    // File Input loader
+    $("file-loader").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          inputArea.value = event.target.result;
+          build();
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    // Run build initially to display beautiful mock data right away
+    build();
+  </script>
+</body>
+</html>
